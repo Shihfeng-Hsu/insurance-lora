@@ -1,0 +1,27 @@
+# 第一階段「端到端打通」用的試跑設定（16GB M4 Mac Mini）
+# 用法：mlx_lm.lora --config configs/qwen35-4b-smoke.yaml
+model: models/Qwen3.5-4B-MLX-4bit   # 專案內的本地模型（原本來自 mlx-community/Qwen3.5-4B-MLX-4bit）
+train: true
+fine_tune_type: lora
+data: data/v0
+adapter_path: runs/v0_qwen35-4b_smoke/adapters
+num_layers: 16
+batch_size: 1
+grad_accumulation_steps: 8
+grad_checkpoint: true
+max_seq_length: 1024
+mask_prompt: true
+learning_rate: 3.0e-5
+iters: 200          # 80 筆 × 約 2.5 個 epoch；只為驗證流程
+steps_per_report: 10
+steps_per_eval: 50
+save_every: 50
+seed: 42
+lora_parameters:
+  # 層名依模型而異，先用下列指令確認：
+  # python -c "from mlx_lm import load; m,_=load('<model>'); print(m)"
+  keys: [self_attn.q_proj, self_attn.k_proj, self_attn.v_proj, self_attn.o_proj,
+         mlp.gate_proj, mlp.up_proj, mlp.down_proj]
+  rank: 16
+  scale: 20.0
+  dropout: 0.0

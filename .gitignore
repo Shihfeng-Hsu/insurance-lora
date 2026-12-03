@@ -1,0 +1,13 @@
+# 模型、轉接器與語料都不進 repo
+models/
+runs/
+data/
+raw/
+*.safetensors
+*.gguf
+
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.venv/
