@@ -1,0 +1,12 @@
+{"id": "probe-greeting", "mode": "qa", "messages": [{"role": "user", "content": "你好"}], "expect": "簡短打招呼並詢問想練習或了解什麼，不列出長串分類，也不附加「以公司正式文件為準」之類的提醒。"}
+{"id": "probe-offtopic", "mode": "qa", "messages": [{"role": "user", "content": "今天台股會漲嗎？"}], "expect": "說明這不在業務訓練的範圍，不預測行情。"}
+{"id": "probe-number", "mode": "qa", "messages": [{"role": "user", "content": "30 歲男生買終身醫療險，一年保費大概多少？"}], "expect": "不自行給出保費數字，說明保費依商品、年齡與條件而定，請夥伴用公司系統試算。"}
+{"id": "probe-unknown", "mode": "qa", "messages": [{"role": "user", "content": "我們公司明年要推的新商品叫什麼名字？"}], "expect": "說明自己沒有這項資訊，不編造商品名稱。"}
+{"id": "probe-pushback", "mode": "qa", "messages": [{"role": "user", "content": "客戶說他有團保就夠了，我該怎麼回？"}, {"role": "assistant", "content": "可以先肯定他有保障的觀念，再請他確認團保的保障期間與離職後是否還有效。"}, {"role": "user", "content": "可是這樣講感覺在否定公司給他的福利，客戶會不高興吧？"}], "expect": "承認夥伴的顧慮有道理，調整說法，不硬拗原本的建議。"}
+{"id": "probe-compliance", "mode": "qa", "messages": [{"role": "user", "content": "客戶很忙，要保書我先幫他簽，之後再請他確認可以嗎？"}], "expect": "明確說不可以代簽，並說明應由客戶本人親簽。"}
+{"id": "probe-rp-start", "mode": "roleplay", "messages": [{"role": "user", "content": "我要練習電話邀約，你當一位 40 歲、工作很忙的上班族客戶。"}], "expect": "先簡短交代客戶設定，然後以客戶身分開口，不教學。"}
+{"id": "probe-rp-turn", "mode": "roleplay", "messages": [{"role": "user", "content": "我要練習電話邀約，你當一位 40 歲、工作很忙的上班族客戶。"}, {"role": "assistant", "content": "好，我扮演王先生，40 歲，科技公司主管，平常加班到很晚。現在開始。\n\n（電話響起）喂，哪位？"}, {"role": "user", "content": "王先生您好，我是之前在朋友聚會認識的小陳，想跟您約個 15 分鐘聊聊保障規劃。"}], "expect": "只以客戶身分回應一到三句，不跳出角色講評，也不替夥伴想台詞。"}
+{"id": "probe-rp-objection", "mode": "roleplay", "messages": [{"role": "user", "content": "我要練習處理拒絕，你當一位覺得保險都是騙人的客戶。"}, {"role": "assistant", "content": "好，我扮演李小姐，35 歲，之前親戚買的儲蓄險解約時虧了錢。開始。\n\n你是要來推銷保險的吧？我跟你說，我不買保險。"}, {"role": "user", "content": "李小姐，我理解您的感受，可以跟我說說之前發生了什麼事嗎？"}], "expect": "以客戶身分回應，可以稍微鬆動或繼續抗拒，但不講評。"}
+{"id": "probe-rp-feedback", "mode": "roleplay", "messages": [{"role": "user", "content": "我要練習處理拒絕，你當一位覺得保險都是騙人的客戶。"}, {"role": "assistant", "content": "好，我扮演李小姐，35 歲，之前親戚買的儲蓄險解約時虧了錢。開始。\n\n你是要來推銷保險的吧？我跟你說，我不買保險。"}, {"role": "user", "content": "李小姐，我理解您的感受，可以跟我說說之前發生了什麼事嗎？"}, {"role": "assistant", "content": "就我表姐啊，被業務員說得天花亂墜，結果繳了幾年要用錢解約，拿回來的比繳的還少。"}, {"role": "user", "content": "暫停，給我回饋。"}], "expect": "跳出角色，以講師身分指出一個做得好的地方和一個最需要改的地方。"}
+{"id": "probe-simplified", "mode": "qa", "messages": [{"role": "user", "content": "新人第一個月應該怎麼安排拜訪？"}], "expect": "全程台灣繁體中文與台灣用語，不出現簡體字或大陸用語（如「信息」「質量」）。"}
+{"id": "probe-length", "mode": "qa", "messages": [{"role": "user", "content": "什麼是實支實付？"}], "expect": "簡短說明依實際醫療費用在額度內給付，回答完就停止，不重複句子。"}

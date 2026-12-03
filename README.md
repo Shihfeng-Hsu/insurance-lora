@@ -17,6 +17,8 @@
 | --- | --- |
 | `build_dataset.py` | 讀 `raw/conversations.jsonl`，依模式補上 system prompt，檢查格式後切成 train/valid/test |
 | `chat.py` | 掛上轉接器在終端機多輪對話，可切換 `--mode qa` / `--mode roleplay`，或用 `--no-adapter` 對照基底模型 |
+| `eval.py` | 對測試集與探測題，分別用「基底模型＋同一份 prompt」和「掛轉接器」回答，輸出並列報告、自動指標與講師盲測表 |
+| `eval_sets/probes.jsonl` | 12 題探測題：寒暄、範圍外問題、要求具體數字、代簽等合規題、被質疑時的回應、陪練輪流與講評 |
 | `check_template.py` | 檢查結束符號與對話模板，排查生成停不下來的問題 |
 | `configs/` | mlx-lm 訓練設定 |
 | `docs/research.md` | 框架研究：工具選型、模型選擇、語料、超參數、評估、CLI 設計、路線圖 |
@@ -60,7 +62,20 @@ python build_dataset.py
 mlx_lm.lora --config configs/qwen35-4b-v2.yaml
 python chat.py                    # 問答模式
 python chat.py --mode roleplay    # 陪練模式
+
+# 4. 評估：基底＋prompt 對照掛轉接器
+pip install opencc-python-reimplemented   # 選用，檢查簡體字與大陸用語
+python eval.py --limit 3                  # 先跑 3 題確認流程
+python eval.py                            # 全部跑完，報告存在 runs/<實驗>/eval/<時間>/
 ```
+
+`eval.py` 用貪婪解碼（temp 0），同一個轉接器重跑結果相同。報告有三份：
+
+- `report.md`：自動指標摘要（停不下來的次數、平均字數、套話次數、重複程度、非台灣用字、陪練時未經要求就講評的次數）與逐題對照
+- `blind.md`：每題隨機標成 A／B 的盲測表，請講師依口吻、正確、可用三項評分
+- `blind_key.json`：盲測答案，評分完再打開
+
+自動指標只能抓明顯的問題，口吻像不像講師要靠盲測判斷。
 
 ## 語料格式
 
